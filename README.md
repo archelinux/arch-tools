@@ -44,3 +44,14 @@ git push origin "$revision:refs/heads/aur/$pkg"
 ```
 
 Use an AUR maintainer account with its public SSH key registered. Fetch the AUR repository before pushing the recipe branch. If the remote has history, check that the update is a fast-forward. A preexisting package may have a different maintainer. Inspect that package and coordinate ownership before uploading. The AUR receives the recipe, checksum and .SRCINFO. GitHub hosts the released source. The [installation guide](https://archelinux.github.io/archelinux.org/wiki/arch-tools.html) includes Waybar configuration and authentication.
+
+## Keeping AUR current
+
+After a release, run this on a machine with Docker and an AUR maintainer key:
+
+```sh
+scripts/aur-sync.py --distro ../archelinux          # report and test-build
+scripts/aur-sync.py --distro ../archelinux --push   # publish
+```
+
+It covers the recipes in `aur/` and the distro packages, whose AUR recipes are generated into `distro/` from the distro's `pkgs/` directory. A package is pushed only when its `pkgver` or `pkgrel` differs from AUR, so bump one of them with every change. Commit any updated files under `distro/`.
