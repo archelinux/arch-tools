@@ -55,3 +55,5 @@ scripts/aur-sync.py --distro ../archelinux --push   # publish
 ```
 
 It covers the recipes in `aur/` and the distro packages, whose AUR recipes are generated into `distro/` from the distro's `pkgs/` directory. A package is pushed only when its `pkgver` or `pkgrel` differs from AUR, so bump one of them with every change. Commit any updated files under `distro/`.
+
+The `Sync AUR` workflow runs the same command with `--push` every six hours, after changes to `aur/` reach `main`, and on demand (`gh workflow run aur.yml`). It uses the `AUR_SSH_KEY` repository secret. The files under `distro/` are a reference copy; the workflow generates its own from the distro's `main`.
